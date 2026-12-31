@@ -1,0 +1,128 @@
+{
+  "runtime": {
+    "repository": "https://github.com/sgl-project/sglang",
+    "revision": "a65f4ffba5ace0659986aace379c2a604b09edaa"
+  },
+  "model": {
+    "repository": "MiniMaxAI/MiniMax-H3",
+    "revision": "42ed227ee7df40d41602854ae760620d6eb651fe"
+  },
+  "reference": "dense-tp4",
+  "scenarios": [
+    {
+      "id": "dense-tp4",
+      "label": "Dense TP4",
+      "gpus": 4,
+      "tp": 4,
+      "sp": 1,
+      "attention": "fa",
+      "dit_offload": false,
+      "approximate_attention": false
+    },
+    {
+      "id": "dense-tp2-sp2",
+      "label": "Dense TP2 + SP2",
+      "gpus": 4,
+      "tp": 2,
+      "sp": 2,
+      "attention": "fa",
+      "dit_offload": false,
+      "approximate_attention": false
+    },
+    {
+      "id": "veda-tp4-keep10",
+      "label": "Veda TP4 / retain 10% visual blocks",
+      "gpus": 4,
+      "tp": 4,
+      "sp": 1,
+      "attention": "fa",
+      "transformer_attention": "veda",
+      "local_cube_size": [
+        4,
+        4,
+        8
+      ],
+      "sparse_topk": 0.1,
+      "dense_steps": 0,
+      "dit_offload": false,
+      "approximate_attention": true,
+      "control": "dense-tp4"
+    },
+    {
+      "id": "veda-tp4-keep20",
+      "label": "Veda TP4 / retain 20% visual blocks",
+      "gpus": 4,
+      "tp": 4,
+      "sp": 1,
+      "attention": "fa",
+      "transformer_attention": "veda",
+      "local_cube_size": [
+        4,
+        4,
+        8
+      ],
+      "sparse_topk": 0.2,
+      "dense_steps": 0,
+      "dit_offload": false,
+      "approximate_attention": true,
+      "control": "dense-tp4"
+    },
+    {
+      "id": "veda-tp2-sp2-keep10",
+      "label": "Veda TP2-SP2 / retain 10% visual blocks",
+      "gpus": 4,
+      "tp": 2,
+      "sp": 2,
+      "attention": "fa",
+      "transformer_attention": "veda",
+      "local_cube_size": [
+        4,
+        4,
+        8
+      ],
+      "sparse_topk": 0.1,
+      "dense_steps": 0,
+      "dit_offload": false,
+      "approximate_attention": true,
+      "control": "dense-tp2-sp2"
+    },
+    {
+      "id": "veda-tp2-sp2-keep20",
+      "label": "Veda TP2-SP2 / retain 20% visual blocks",
+      "gpus": 4,
+      "tp": 2,
+      "sp": 2,
+      "attention": "fa",
+      "transformer_attention": "veda",
+      "local_cube_size": [
+        4,
+        4,
+        8
+      ],
+      "sparse_topk": 0.2,
+      "dense_steps": 0,
+      "dit_offload": false,
+      "approximate_attention": true,
+      "control": "dense-tp2-sp2"
+    }
+  ],
+  "extensions": {
+    "veda": {
+      "repository": "https://github.com/veda-sparse/Miowtion",
+      "miowtion_revision": "ffbb4c29d9b1f19f026dec0c0485840fffe4639f",
+      "flash_attn_revision": "d15f1531a460ba456f41b01a774f33ab2db8febf",
+      "flash_attn_version": "4.0.0b32",
+      "predictor_repository": "Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview",
+      "predictor_revision": "76f202874608115408d73280be9531c4ab888242",
+      "predictor_filename": "minimax_h3_t2va_veda_8nfe_600step_preview_fp8.safetensors",
+      "predictor_sha256": "2a8d8845c5342756a2781e8e69563940e4bb573c9a40ebb534915ff8fd76573a",
+      "dispatch_sha256": "6ef1525aa9581fc20b0ec8a53c422a9bd44324c8ad0701bd7c981b146c87b916",
+      "collect_mib": 512,
+      "precision": "Unquantized H3 backbone; released FP8 predictor storage decoded to BF16, FP32 scoring, BF16 attention",
+      "sampling": "Original H3 50-step schedule; no Turbo LoRA",
+      "sglang_pyproject_sha256": "9943cf84123c26505e0159b9ed364a2922af14fae272fa1a07ccfb57b6cbd803",
+      "dependency_patch": "Only python/pyproject.toml: apache-tvm-ffi 0.1.11 to 0.1.12; omit incompatible LLM-only sgl-deep-gemm, tilelang and tokenspeed_mla dependencies. Runtime Python source is unchanged; this environment is scoped to H3 diffusion.",
+      "environment_isolation": "Dedicated Azure VMs 02/03; original runtime retained on native VMs and immutable disk snapshot."
+    }
+  }
+}

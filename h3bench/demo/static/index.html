@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiniMax H3 · Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/create"><span class="mark" aria-hidden="true">H3</span><span data-i="title"></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/create" id="navCreate"><span data-i="navCreate"></span></a>
+      <a href="#/jobs" id="navJobs"><span data-i="navJobs"></span><span id="jobCount" class="count"></span></a>
+    </nav>
+    <div class="tools">
+      <div id="server" class="server" role="status" aria-live="polite"></div>
+      <button type="button" id="language" class="ghost"></button>
+      <button type="button" id="theme" class="ghost" data-i="theme"></button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden>
+    <span id="bannerText"></span>
+    <button type="button" id="bannerClose" class="ghost" data-i="dismiss"></button>
+  </div>
+
+  <main>
+    <!-- Create: the form on the left, the job this browser submitted on the right. -->
+    <section id="viewCreate" class="view create">
+      <form id="form" class="card form" novalidate>
+        <div class="cardhead">
+          <h2 data-i="newJob"></h2>
+          <button type="button" id="preset" class="ghost small" data-i="preset"></button>
+        </div>
+
+        <div class="field">
+          <span class="label" data-i="taskType"></span>
+          <div id="tasks" class="segmented" role="tablist"></div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="prompt" data-i="promptLabel"></label>
+          <textarea id="prompt" rows="9" spellcheck="false"></textarea>
+          <small id="tokenCount" class="muted"></small>
+        </div>
+
+        <div id="materialsBox" class="field" hidden>
+          <span class="label" data-i="materials"></span>
+          <ul id="materialList" class="materials"></ul>
+          <div class="addmaterial">
+            <label><span data-i="role"></span><select id="role"></select></label>
+            <label><span data-i="type"></span><select id="mediaType"></select></label>
+            <label class="filebutton">
+              <span data-i="addMaterial"></span>
+              <input id="file" type="file"
+                accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,audio/mpeg,audio/wav,audio/x-wav,audio/flac,audio/ogg" />
+            </label>
+          </div>
+        </div>
+
+        <fieldset class="accel">
+          <legend class="label" data-i="accel"></legend>
+          <div id="options" class="options"></div>
+          <label id="predictorField" class="inline" hidden>
+            <span data-i="predictor"></span>
+            <select id="predictor"></select>
+          </label>
+        </fieldset>
+
+        <details id="advanced" class="advanced">
+          <summary><span data-i="advanced"></span><span id="specSummary" class="muted"></span></summary>
+          <div class="specgrid">
+            <label><span data-i="duration"></span><input id="duration" type="number" min="4" max="15" step="0.1" /></label>
+            <label><span data-i="aspect"></span><select id="aspect"></select></label>
+            <label><span data-i="edge"></span><input id="edge" type="number" min="1" list="edges" /></label>
+            <label><span data-i="steps"></span><input id="steps" type="number" min="1" max="50" /></label>
+            <label><span data-i="seed"></span><input id="seed" inputmode="numeric" /></label>
+          </div>
+          <datalist id="edges"></datalist>
+          <button type="button" id="reset" class="ghost small" data-i="reset"></button>
+        </details>
+
+        <div id="planBox" class="plan" aria-live="polite"></div>
+        <button type="submit" id="generate" class="primary" data-i="generate" disabled></button>
+      </form>
+
+      <aside class="card current">
+        <div class="cardhead"><h2 data-i="currentJob"></h2></div>
+        <div id="current"></div>
+      </aside>
+    </section>
+
+    <!-- Jobs: list, filters and timing comparison. -->
+    <section id="viewJobs" class="view jobs" hidden>
+      <div class="toolbar">
+        <h2 data-i="navJobs"></h2>
+        <div id="filters" class="segmented"></div>
+        <label class="check"><input type="checkbox" id="showSystem" /><span data-i="showSystem"></span></label>
+        <span class="spacer"></span>
+        <button type="button" id="compareButton" class="ghost"></button>
+        <button type="button" id="deleteButton" class="ghost danger"></button>
+        <button type="button" id="refresh" class="ghost" data-i="refresh"></button>
+      </div>
+      <div id="comparePanel" class="card" hidden></div>
+      <div class="card tablecard">
+        <table class="jobtable">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr" data-i="select"></span></th>
+              <th scope="col" data-i="colTime"></th>
+              <th scope="col" data-i="colTask"></th>
+              <th scope="col" data-i="colPrompt"></th>
+              <th scope="col" data-i="colConfig"></th>
+              <th scope="col" data-i="colStatus"></th>
+              <th scope="col" class="num" data-i="colDuration"></th>
+            </tr>
+          </thead>
+          <tbody id="jobRows"></tbody>
+        </table>
+        <p id="jobsEmpty" class="empty" data-i="noJobs" hidden></p>
+      </div>
+    </section>
+
+    <!-- Job detail. -->
+    <section id="viewDetail" class="view detail" hidden></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

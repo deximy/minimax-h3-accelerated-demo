@@ -1,0 +1,19 @@
+{
+  "runtime": {
+    "repository": "https://github.com/sgl-project/sglang",
+    "revision": "a65f4ffba5ace0659986aace379c2a604b09edaa"
+  },
+  "model": {
+    "repository": "MiniMaxAI/MiniMax-H3",
+    "revision": "42ed227ee7df40d41602854ae760620d6eb651fe"
+  },
+  "reference": "dense-tp4",
+  "scenarios": [
+    {"id": "dense-tp4", "label": "Dense TP4", "gpus": 4, "tp": 4, "sp": 1, "attention": "fa", "dit_offload": false, "approximate_attention": false},
+    {"id": "dense-tp2-sp2", "label": "Dense TP2 + SP2", "gpus": 4, "tp": 2, "sp": 2, "attention": "fa", "dit_offload": false, "approximate_attention": false},
+    {"id": "dense-sp4", "label": "Dense SP4 (memory feasibility test)", "gpus": 4, "tp": 1, "sp": 4, "attention": "fa", "dit_offload": false, "approximate_attention": false},
+    {"id": "dense-tp2", "label": "Dense TP2 / two GPUs", "gpus": 2, "tp": 2, "sp": 1, "attention": "fa", "dit_offload": false, "approximate_attention": false},
+    {"id": "dense-tp4-offload", "label": "Dense TP4 / DiT CPU offload", "gpus": 4, "tp": 4, "sp": 1, "attention": "fa", "dit_offload": true, "approximate_attention": false},
+    {"id": "cube-tp2-sp2", "label": "Cube sparse TP2 + SP2 / retain 80% after 10 dense steps", "gpus": 4, "tp": 2, "sp": 2, "attention": "fa", "transformer_attention": "cube_sparse_attn", "local_cube_size": [4, 4, 4], "sparse_topk": 0.8, "dense_steps": 10, "dit_offload": false, "approximate_attention": true, "control": "dense-tp2-sp2"}
+  ]
+}

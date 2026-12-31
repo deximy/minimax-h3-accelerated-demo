@@ -1,0 +1,22 @@
+# systemd unit for the MiniMax H3 demo. Replace the user name and paths if your layout differs, then:
+#   sudo cp deploy/h3-demo.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#   sudo systemctl enable --now h3-demo
+[Unit]
+Description=MiniMax H3 customer inference demo
+After=network.target
+
+[Service]
+Type=simple
+User=h3
+WorkingDirectory=/srv/h3/app
+Environment=PYTHONUNBUFFERED=1
+Environment=HF_HUB_OFFLINE=1
+ExecStart=/srv/h3/app/.venv-veda/bin/python /srv/h3/app/scripts/run-demo.py --data-dir /srv/h3/demo/data --password-file /srv/h3/demo/secrets/password --host 0.0.0.0 --port 8765 --preload-default
+Restart=on-failure
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=90
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

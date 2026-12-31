@@ -1,0 +1,23 @@
+MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+
+This repository does not contain MiniMax H3 weights or code. scripts/download-models.sh
+downloads the model from Hugging Face. The prompts in config/demo-presets.json
+and config/workload.json are MiniMax's official published examples. The model
+and prompts are subject to the MiniMax H3 Community License Agreement
+(see licenses/MiniMax-H3-Community-License.txt).
+Source: https://huggingface.co/MiniMaxAI/MiniMax-H3
+Revision: 42ed227ee7df40d41602854ae760620d6eb651fe
+Example media are not included. scripts/fetch-demo-presets.py downloads them
+from MiniMax's CDN.
+
+Miowtion — https://github.com/veda-sparse/Miowtion
+Revision: ffbb4c29d9b1f19f026dec0c0485840fffe4639f
+Copyright (c) 2026 veda-sparse. MIT License (full text in licenses/Miowtion-MIT.txt).
+Portions of h3bench/veda_output_overlap.py and h3bench/veda_plans.py are adapted
+from miowtion/veda/attention.py and miowtion/veda/bundle.py.
+scripts/setup-veda.sh installs Miowtion separately.
+
+SGLang — https://github.com/sgl-project/sglang
+Revision: a65f4ffba5ace0659986aace379c2a604b09edaa
+Apache License 2.0. scripts/setup-runtime.sh installs SGLang separately.
+environment/sglang-pyproject.diff contains excerpts of SGLang's python/pyproject.toml.

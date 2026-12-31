@@ -1,0 +1,7 @@
+/.venv/
+# The Veda environment can be a directory or a symlink.
+/.venv-veda
+/.venv-veda.partial/
+/vendor/
+__pycache__/
+*.pyc

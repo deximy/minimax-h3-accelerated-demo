@@ -1,0 +1,287 @@
+{
+  "copy_engine_min_numa_free_gib": 96,
+  "p2q_offline_evidence": false,
+  "model": "/srv/h3/models/models--MiniMaxAI--MiniMax-H3/snapshots/42ed227ee7df40d41602854ae760620d6eb651fe",
+  "dispatch_sha256": "6ef1525aa9581fc20b0ec8a53c422a9bd44324c8ad0701bd7c981b146c87b916",
+  "predictors": {
+    "general": {
+      "budget_kind": "ratio",
+      "path": "/srv/h3/models/veda/76f202874608115408d73280be9531c4ab888242/minimax_h3_t2va_veda_8nfe_600step_preview_fp8.safetensors",
+      "sha256": "2a8d8845c5342756a2781e8e69563940e4bb573c9a40ebb534915ff8fd76573a",
+      "label": "generalPredictor"
+    },
+    "r2va": {
+      "budget_kind": "tiles",
+      "path": "/srv/h3/models/veda/1598b407905b7c0af85aa0c13acdfa6f01ff2982/minimax_h3_r2va_veda_preview_fp8.safetensors",
+      "sha256": "23edace948693772be33d5cc945d302d2b037a29bd44bd57071bfbdd8b02517d",
+      "label": "r2vaPredictor"
+    }
+  },
+  "options": {
+    "tp2": {
+      "label": "tp2Label",
+      "colour_role": "layout",
+      "description": "tp2Description"
+    },
+    "veda": {
+      "label": "vedaLabel",
+      "colour_role": "approximation",
+      "description": "vedaDescription"
+    },
+    "p2p": {
+      "label": "p2pLabel",
+      "colour_role": "lossless",
+      "description": "p2pDescription"
+    },
+    "p2o": {
+      "label": "p2oLabel",
+      "colour_role": "lossless",
+      "description": "p2oDescription"
+    },
+    "p2q": {
+      "label": "p2qLabel",
+      "colour_role": "lossless",
+      "description": "p2qDescription"
+    }
+  },
+  "dependencies": {
+    "tp2": [],
+    "veda": [],
+    "p2p": [
+      "tp2"
+    ],
+    "p2o": [
+      "p2p",
+      "veda"
+    ],
+    "p2q": [
+      "p2o"
+    ]
+  },
+  "colour_roles": {
+    "layout": "blue",
+    "approximation": "orange",
+    "lossless": "aqua",
+    "baseline": "grey"
+  },
+  "spec_limits": {
+    "duration": [
+      4,
+      15
+    ],
+    "steps": [
+      1,
+      50
+    ],
+    "seed": [
+      "0",
+      "9223372036854775807"
+    ],
+    "aspects": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16",
+      "auto"
+    ],
+    "short_edge_min": 1,
+    "short_edge_suggestions": [
+      512,
+      768,
+      1024
+    ],
+    "recommended_short_edge": 768,
+    "quality": "lossless"
+  },
+  "report_references": [
+    {
+      "steps": 50,
+      "options": {
+        "tp2": false,
+        "veda": false,
+        "p2p": false,
+        "p2o": false,
+        "p2q": false
+      },
+      "seconds": 1735.8,
+      "source_slide": 2,
+      "host": "01",
+      "label": "fourDense"
+    },
+    {
+      "steps": 50,
+      "options": {
+        "tp2": true,
+        "veda": false,
+        "p2p": false,
+        "p2o": false,
+        "p2q": false
+      },
+      "seconds": 1550.4,
+      "source_slide": 2,
+      "host": "01",
+      "label": "pairDense"
+    },
+    {
+      "steps": 50,
+      "options": {
+        "tp2": false,
+        "veda": true,
+        "p2p": false,
+        "p2o": false,
+        "p2q": false
+      },
+      "seconds": 840.3,
+      "source_slide": 12,
+      "host": "01",
+      "label": "fourVeda"
+    },
+    {
+      "steps": 50,
+      "options": {
+        "tp2": true,
+        "veda": true,
+        "p2p": false,
+        "p2o": false,
+        "p2q": false
+      },
+      "seconds": 657.06,
+      "source_slide": 2,
+      "host": "01",
+      "label": "vedaBaseline"
+    },
+    {
+      "steps": 50,
+      "options": {
+        "tp2": true,
+        "veda": true,
+        "p2p": true,
+        "p2o": false,
+        "p2q": false
+      },
+      "seconds": 586.95,
+      "source_slide": 15,
+      "host": "01",
+      "label": "copyReference"
+    },
+    {
+      "steps": 50,
+      "options": {
+        "tp2": true,
+        "veda": true,
+        "p2p": true,
+        "p2o": true,
+        "p2q": false
+      },
+      "seconds": 567.92,
+      "source_slide": 16,
+      "host": "01",
+      "label": "outputReference"
+    },
+    {
+      "steps": 50,
+      "options": {
+        "tp2": true,
+        "veda": true,
+        "p2p": true,
+        "p2o": true,
+        "p2q": true
+      },
+      "seconds": 517.83,
+      "source_slide": 17,
+      "host": "01",
+      "label": "qkvReference"
+    },
+    {
+      "steps": 10,
+      "options": {
+        "tp2": true,
+        "veda": true,
+        "p2p": false,
+        "p2o": false,
+        "p2q": false
+      },
+      "seconds": 140.26,
+      "source_slide": 19,
+      "host": "01",
+      "label": "vedaBaseline"
+    },
+    {
+      "steps": 10,
+      "options": {
+        "tp2": true,
+        "veda": true,
+        "p2p": true,
+        "p2o": false,
+        "p2q": false
+      },
+      "seconds": 126.22,
+      "source_slide": 19,
+      "host": "01",
+      "label": "copyReference"
+    },
+    {
+      "steps": 10,
+      "options": {
+        "tp2": true,
+        "veda": true,
+        "p2p": true,
+        "p2o": true,
+        "p2q": false
+      },
+      "seconds": 123.22,
+      "source_slide": 19,
+      "host": "01",
+      "label": "outputReference"
+    },
+    {
+      "steps": 10,
+      "options": {
+        "tp2": true,
+        "veda": true,
+        "p2p": true,
+        "p2o": true,
+        "p2q": true
+      },
+      "seconds": 113.2,
+      "source_slide": 19,
+      "host": "01",
+      "label": "qkvReference"
+    }
+  ],
+  "per_step_references": {
+    "tp4_dense": 34.45,
+    "tp2_dense": 30.77,
+    "p0": 12.92,
+    "delivered": 10.13
+  },
+  "stage_references": {
+    "source_slide": 4,
+    "text_uncached_s": 0.54,
+    "text_cached_s": 0.005,
+    "dit_s": 506.36,
+    "decode_s": [
+      10.71,
+      10.8
+    ],
+    "video_vae_s": 10.2,
+    "audio_vae_s": 0.36,
+    "mp4_finalize_s": 0.2,
+    "download_s": 0.009
+  },
+  "default_options": {
+    "tp2": true,
+    "veda": true,
+    "p2p": true,
+    "p2o": true,
+    "p2q": true
+  },
+  "per_step_reference_labels": {
+    "tp4_dense": "fourDense",
+    "tp2_dense": "pairDense",
+    "p0": "vedaBaseline",
+    "delivered": "lossless"
+  }
+}
